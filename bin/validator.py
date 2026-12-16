@@ -607,10 +607,10 @@ def check_in_silico_serotype(df, column_name, table):
     check_regex(df, column_name, table, absolute=False, pattern=r'^((?!0)(([0-9]{1,2})[A-Z]?)(\/\3[A-Z](_LIKE)?)*(\(\2(-(I{1,3}|IV|V|VI|1[AB])(\/\2-I{1,3}|IV|V|VI|1[AB])?\)))?|POSSIBLE 6[A-Z]|6E\(6A\)|6E\(6B\)|23B\(23B1\)|23B1|SEROGROUP 24|19F\(19AF\)|19AF|11A\(11F_LIKE\)|SWISS_NT|ALTERNATIVE_ALIB_NT|UNTYPABLE|COVERAGE TOO LOW|SEROBA FAILURE|(S_MITIS_)?NCC[1-9]_([A-Z_]+)_NON_ENCAPSULATED)$')
 
 
-# Check column values contain 1 - 1000 integers or NEW, NF, ERROR only
+# Check column values contain 1 - 9999 integers or NEW, NF, ERROR only
 def check_pbp(df, column_name, table):
     check_case(df, column_name, table)
-    check_int_range(df, column_name, table, lo=0, hi=1000, others=['NEW', 'NF', 'ERROR'])
+    check_int_range(df, column_name, table, lo=0, hi=9999, others=['NEW', 'NF', 'ERROR'])
 
 
 # Check column values are numeric values (can be a range: >, <, >=, <=, or value - value), FLAG, NF, or NA only
@@ -639,10 +639,10 @@ def check_ariba_ery_cli_sir(df, column_name, table):
     check_expected(df, column_name, table, expected)
 
 
-# Check column values are in the format of x__x__x, where x is NEW, NF, 0-999, ERROR only
+# Check column values are in the format of x__x__x, where x is NEW, NF, 0-9999, ERROR only
 def check_pbp1a_2b_2x_autocolour(df, column_name, table):
     check_case(df, column_name, table)
-    check_regex(df, column_name, table, allow_empty=True, pattern=r'^(NEW|NF|ERROR|(?!0[0-9])[0-9]{1,3})__(NEW|NF|ERROR|(?!0[0-9])[0-9]{1,3})__(NEW|NF|ERROR|(?!0[0-9])[0-9]{1,3})$')
+    check_regex(df, column_name, table, allow_empty=True, pattern=r'^(NEW|NF|ERROR|(?!0[0-9])[0-9]{1,4})__(NEW|NF|ERROR|(?!0[0-9])[0-9]{1,4})__(NEW|NF|ERROR|(?!0[0-9])[0-9]{1,4})$')
 
 
 # Check column values contain POS, NEG only
